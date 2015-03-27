@@ -1,5 +1,9 @@
 Usage
 =====
+After building the project using Psake, open a Powershell console and import the Octopus-Cmdlet (assuming you are in the root folder):
+
+    Import-Module .\Octopus.Cmdlets\bin\Debug\Octopus.Cmdlets.dll -Prefix Octo
+
 First you have to create a connection to the server. If you haven't already, create an ApiKey 
 (see: http://docs.octopusdeploy.com/display/OD/How+to+create+an+API+key). Then connect with:
 
