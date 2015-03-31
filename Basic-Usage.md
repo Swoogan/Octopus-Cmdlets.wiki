@@ -102,6 +102,36 @@ Add a new library variable set:
 
     Add-OctoVariableSet [-Name] <string> [[-Description] <string>]  [<CommonParameters>]
 
+Delete
+=======
+Remove existing environments:
+
+    Remove-OctoEnvironment [-Name] <string[]>  [<CommonParameters>]
+
+    Remove-OctoEnvironment -Id <string[]>  [<CommonParameters>]
+
+Remove projects:
+
+    Remove-OctoProject [-Name] <string[]>  [<CommonParameters>]
+
+    Remove-OctoProject -Id <string[]>  [<CommonParameters>]
+
+Remove project groups:
+
+    Remove-OctoProjectGroup [-Name] <string[]>  [<CommonParameters>]
+
+    Remove-OctoProjectGroup -Id <string[]>  [<CommonParameters>]
+
 Removes the first variable with a given name:
 
-    Remove-OctoVariable [-Project] <string> [-Name] <string>  [<CommonParameters>]
+    Remove-OctoVariable [-Project] <string> [-Name] <string[]>  [<CommonParameters>]
+
+    Remove-OctoVariable [-Project] <string> [-InputObject] <VariableResource[]>  [<CommonParameters>]
+
+Remove a library variable sets:
+
+    Remove-OctoVariableSet [-Name] <string>  [<CommonParameters>]
+
+    Remove-OctoVariableSet -Id <string>  [<CommonParameters>]
+
+    Remove-OctoVariableSet -InputObject <LibraryVariableSetResource>  [<CommonParameters>]
