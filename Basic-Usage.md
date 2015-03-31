@@ -1,12 +1,47 @@
 Basic Usage
 ===========
+Get
+---
+List all the Actions for a Project:
+
+    Get-OctoAction [-Project] <string> [[-Name] <string[]>]  [<CommonParameters>]
+
+    Get-OctoAction [-Project] <string> -Id <string[]>  [<CommonParameters>]
+
+List Deployments for a Project or Release:
+
+    Get-OctoDeployment [-Project] <string> [-Release] <string>  [<CommonParameters>]
+
+    Get-OctoDeployment [-ReleaseId] <string>  [<CommonParameters>]
+
+List the Details of a Proejct's deployment process:
+
+    Get-OctoDeploymentProcess [-DeploymentProcessId] <string[]>  [<CommonParameters>]
+
+    Get-OctoDeploymentProcess -ProjectName <string[]>  [<CommonParameters>]
+
+List the environments defined on the octopus server:
+
+    Get-OctoEnvironment [[-Name] <string[]>] [-Cache]  [<CommonParameters>]
+
+    Get-OctoEnvironment -EnvironmentId <string[]> [-Cache]  [<CommonParameters>]
+
+    Get-OctoEnvironment -ScopeValue <ScopeValue> [-Cache]  [<CommonParameters>]
+
+List all the external feeds:
+
+    Get-OctoExternalFeed [[-Name] <string[]>]  [<CommonParameters>]
+
+Get a list of the Machines:
+
+    Get-OctoMachine [[-Name] <string[]>]  [<CommonParameters>]
+
+    Get-OctoMachine -Id <string[]>  [<CommonParameters>]
+
 List the project groups defined on the octopus server:
 
 	Get-OctoProjectGroup [[-Name] <string[]>]  [<CommonParameters>]
 
-List the environments defined on the octopus server:
-
-    Get-OctoEnvironment [[-Name] <string[]>]  [<CommonParameters>]
 
 Lists all the projects defined on the server:
 
