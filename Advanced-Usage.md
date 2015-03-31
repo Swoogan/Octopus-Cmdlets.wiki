@@ -34,9 +34,33 @@ Move variables from one project to another:
 
      Get-OctoVariable -Project MyProject | Where-Object { $_.Name -like "Basic*" } | Remove-OctoVariable -Project MyOtherProject 
 
+Uber
+====
 Move variables from a project to a library variable set:
 
     Add-OctoVariableSet -Name Database -Description "A variable set to hold connection strings"
     Get-OctoVariable -Project MyProject | Where-Object { $_.Name -like "Database.*" } | % { 
         Add-OctoLibraryVariable -VariableSet Database -InputObject $_; Remove-OctoVariable -Project MyProject -InputObject $_
     }
+
+Find where a value of a variable comes from:
+
+    function Find-VariableSource([string]$project, [string]$value) {
+      Get-OctoVariable -Project $project | Where-Object { $_.Value -eq $value } | Foreach-Object {
+        [PSCustomObject]@{ Name = $_.Name; SourceType = "Project"; SourceName = $project }
+      }
+      
+      Get-OctoProject $project | select -ExpandProperty IncludedLibraryVariableSetIds | Foreach-Object {
+        $name = (Get-OctoVariableSet -Id $_).Name;
+        Get-OctoVariable -VariableSet $name | 
+        Where-Object { $_.Value -eq $value } | Foreach-Object {
+          [PSCustomObject]@{ Name = $_.Name; SourceType = "VariableSet"; SourceName = $name }  
+        }
+      }
+    }
+   
+    > Find-VariableSource MyProject "somevalue"
+
+    Name                                    SourceType                              SourceName
+    ----                                    ----------                              ----------
+    SomeVariable                            VariableSet                             SomeVariableSet
