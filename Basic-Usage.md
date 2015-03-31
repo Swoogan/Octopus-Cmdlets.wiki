@@ -72,18 +72,35 @@ List library variable sets:
 
 Add
 ===
+Add a new Environment:
+
+    Add-OctoEnvironment [-Name] <string> [[-Description] <string>]  [<CommonParameters>]
+
+Add a new variable to a library variable set:
+
+    Add-OctoLibraryVariable [-VariableSet] <string> [-InputObject] <VariableResource[]>  [<CommonParameters>]
+
+    Add-OctoLibraryVariable [-VariableSet] <string> [-Name] <string> [[-Value] <string>] [-Environments <string[]>] [-Roles <string[]>] [-Machines <string[]>] [-Sensitive]  [<CommonParameters>]
+
 Add a new project to a project group:
 
-	Add-OctoProject [-ProjectGroupId] <string> [-Name] <string>  [<CommonParameters>]
+    Add-OctoProject [-ProjectGroupName] <string> [-Name] <string> [[-Description] <string>]  [<CommonParameters>]
 
+    Add-OctoProject [-ProjectGroupId] <string> [-Name] <string> [[-Description] <string>]  [<CommonParameters>]
+
+Add a new project group:
+
+    Add-OctoProjectGroup [-Name] <string> [[-Description] <string>]  [<CommonParameters>]
 
 Add a variable to a project's VariableSet:
 
-    Add-OctoVariable [-Project] <string> [-Name] <string> [-Value] <string> 
-    [[-Environments] <string[]>] [[-Sensitive] <bool>]  [<CommonParameters>]
-    
-    Add-OctoVariable [-Project] <string> [-InputObject] <VariableResource[]>  
-    [<CommonParameters>]
+    Add-OctoVariable [-Project] <string> [-InputObject] <VariableResource[]>  [<CommonParameters>]
+
+    Add-OctoVariable [-Project] <string> [-Name] <string> [[-Value] <string>] [-Environments <string[]>] [-Roles    <string[]>] [-Machines <string[]>] [-Steps <string[]>] [-Sensitive]  [<CommonParameters>]
+
+Add a new library variable set:
+
+    Add-OctoVariableSet [-Name] <string> [[-Description] <string>]  [<CommonParameters>]
 
 Removes the first variable with a given name:
 
