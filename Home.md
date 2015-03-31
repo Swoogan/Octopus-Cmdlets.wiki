@@ -9,5 +9,5 @@ First you have to create a connection to the server. If you have not already, cr
 
     Connect-OctoServer [-Server] <string> [-ApiKey] <string>  [<CommonParameters>]
 
-* [Basic Usage]
+* [Basic Usage](Basic-Usage)
 * Advance Usage
