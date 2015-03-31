@@ -1,7 +1,5 @@
-Basic Usage
-===========
 Get
----
+===
 List all the Actions for a Project:
 
     Get-OctoAction [-Project] <string> [[-Name] <string[]>]  [<CommonParameters>]
@@ -73,7 +71,7 @@ List library variable sets:
     Get-OctoVariableSet -Id <string[]> [-Cache]  [<CommonParameters>]
 
 Add
----
+===
 Add a new project to a project group:
 
 	Add-OctoProject [-ProjectGroupId] <string> [-Name] <string>  [<CommonParameters>]
