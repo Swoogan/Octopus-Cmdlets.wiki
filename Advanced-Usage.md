@@ -37,6 +37,6 @@ Move variables from one project to another:
 Move variables from a project to a library variable set:
 
     Add-OctoVariableSet -Name Database -Description "A variable set to hold connection strings"
-    Get-OctoVariable -Project MyProject | Where-Object { $_.Name -like "Basic*" } | % { 
+    Get-OctoVariable -Project MyProject | Where-Object { $_.Name -like "Database.*" } | % { 
         Add-OctoLibraryVariable -VariableSet Database -InputObject $_; Remove-OctoVariable -Project MyProject -InputObject $_
     }
