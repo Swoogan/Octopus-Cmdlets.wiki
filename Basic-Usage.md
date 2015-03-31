@@ -42,18 +42,42 @@ List the project groups defined on the octopus server:
 
 	Get-OctoProjectGroup [[-Name] <string[]>]  [<CommonParameters>]
 
+List all the machine roles:
+
+    Get-OctoMachineRole [[-Name] <string[]>]  [<CommonParameters>]
 
 Lists all the projects defined on the server:
 
     Get-OctoProject [[-Name] <string[]>]  [<CommonParameters>]
 
+Get a list of releases for a project:
+
+    Get-OctoRelease [-Project] <string> [[-Version] <string[]>]  [<CommonParameters>]
+
+    Get-OctoRelease [-ProjectId] <string> [[-Version] <string[]>]  [<CommonParameters>]
+
+    Get-OctoRelease -ReleaseId <string[]>  [<CommonParameters>]
+
+Lists all the variables in a given project
+
+    Get-OctoVariable [-Project] <string> [[-Name] <string[]>]  [<CommonParameters>]
+
+    Get-OctoVariable [-VariableSet] <string[]> [[-Name] <string[]>]  [<CommonParameters>]
+
+    Get-OctoVariable [-VariableSetId] <string[]> [[-Name] <string[]>]  [<CommonParameters>]
+
+List library variable sets:
+
+    Get-OctoVariableSet [[-Name] <string[]>] [-Cache]  [<CommonParameters>]
+
+    Get-OctoVariableSet -Id <string[]> [-Cache]  [<CommonParameters>]
+
+Add
+---
 Add a new project to a project group:
 
 	Add-OctoProject [-ProjectGroupId] <string> [-Name] <string>  [<CommonParameters>]
 
-Lists all the variables in a given project
-
-    Get-OctoVariable [-Project] <string> [[-Name] <string[]>]  [<CommonParameters>]v
 
 Add a variable to a project's VariableSet:
 
