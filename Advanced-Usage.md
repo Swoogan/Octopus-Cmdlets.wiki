@@ -32,7 +32,7 @@ Remove variables with a certain name:
 
 Move variables from one project to another:
 
-     Get-OctoVariable -Project MyProject | Where-Object { $_.Name -like "Basic*" } | Remove-OctoVariable -Project MyOtherProject 
+     Get-OctoVariable -Project MyProject | Where-Object { $_.Name -like "Basic*" } | Add-OctoVariable -Project MyOtherProject 
 
 Uber
 ====
