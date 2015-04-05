@@ -12,7 +12,7 @@ List Deployments for a Project or Release:
 
     Get-OctoDeployment [-ReleaseId] <string>  [<CommonParameters>]
 
-List the Details of a Proejct's deployment process:
+List the Details of a Project's deployment process:
 
     Get-OctoDeploymentProcess [-DeploymentProcessId] <string[]>  [<CommonParameters>]
 
